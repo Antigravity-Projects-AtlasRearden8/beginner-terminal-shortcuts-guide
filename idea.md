@@ -1,0 +1,6 @@
+Problem: Beginners following AI or coding tutorials freeze when they mistype a long command in the terminal—for example, holding down the Left Arrow key for 15 seconds to fix a typo at the start of `npx create-next-app@latest --typescript`, or accidentally hitting Ctrl+C when trying to copy text and killing their running local server.
+Who: Non-developer beginners, career-switchers, and AI hobbyists using macOS Terminal, Windows Terminal/WSL, or Linux shells for the first time.
+Today: They either mash arrow keys one character at a time, retype entire commands from scratch, or Google "how to copy in terminal" every week because standard Ctrl+C/Ctrl+V habits break in the shell.
+Alternatives: (1) Linux/Bash man pages and `tldr`—terse, assumes you already know what "kill-line" or "yank" means, no macOS vs Windows/Linux key differences; (2) Generic "50 Linux Shortcuts" blog posts—unstructured cheat sheets with no plain-English explanations, no real-world examples, and no practice drills.
+Why this wins: Explains the 15-20 everyday shortcuts that cover 95% of real terminal work in plain, friendly English ("like a friend would"), separates macOS vs. Windows/Linux keys clearly, pairs every shortcut with a concrete before/after example, and includes an interactive static HTML practice checklist plus 3+ substantive Markdown guides.
+VERDICT: BUILD

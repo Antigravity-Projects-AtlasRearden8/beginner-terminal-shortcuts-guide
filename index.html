@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Beginner Terminal Shortcuts Guide — Asdale Dynamics, LLC</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --kbd-bg: #f1f5f9;
+      --kbd-border: #cbd5e1;
+      --success: #16a34a;
+      --success-soft: #f0fdf4;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 2rem 1.25rem 1.5rem;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      margin: 0 0 0.5rem;
+      font-size: 1.85rem;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      max-width: 68ch;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+      margin-top: 1.25rem;
+    }
+
+    .os-toggle {
+      display: inline-flex;
+      background: var(--kbd-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 3px;
+    }
+
+    .os-btn {
+      border: none;
+      background: transparent;
+      padding: 0.4rem 0.85rem;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .os-btn.active {
+      background: var(--surface);
+      color: var(--accent);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+    }
+
+    .search-input {
+      flex: 1;
+      min-width: 220px;
+      padding: 0.5rem 0.85rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      background: var(--surface);
+      color: var(--text);
+    }
+
+    .pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 1.25rem 0 0.5rem;
+    }
+
+    .pill {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      padding: 0.35rem 0.8rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .pill.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    main {
+      padding: 1.5rem 1.25rem 3rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.1rem 1.2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.5rem;
+    }
+
+    .keys {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.9rem;
+      font-weight: 700;
+      background: var(--kbd-bg);
+      border: 1px solid var(--kbd-border);
+      border-bottom-width: 2px;
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .cat-tag {
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+
+    .card h3 {
+      margin: 0;
+      font-size: 1.05rem;
+    }
+
+    .card p {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .example {
+      margin-top: auto;
+      background: #0f172a;
+      color: #e2e8f0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.8rem;
+      padding: 0.6rem 0.75rem;
+      border-radius: 8px;
+      overflow-x: auto;
+    }
+
+    .checklist-section {
+      margin-top: 2.5rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+    }
+
+    .checklist-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .checklist-header h2 {
+      margin: 0;
+      font-size: 1.3rem;
+    }
+
+    .progress-wrap {
+      width: 100%;
+      background: var(--kbd-bg);
+      height: 10px;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 1rem;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: var(--success);
+      transition: width 0.2s ease;
+    }
+
+    .checklist-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 0.6rem;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.5rem 0.7rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.92rem;
+      user-select: none;
+    }
+
+    .check-item.done {
+      background: var(--success-soft);
+      border-color: #bbf7d0;
+    }
+
+    .reset-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      padding: 0.35rem 0.75rem;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 1.5rem 1.25rem;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>Beginner Terminal Shortcuts Guide</h1>
+      <p class="subtitle">
+        The 15 everyday shortcuts that cover 95% of real terminal work—explained in plain English,
+        with macOS &amp; Windows/Linux keys and a hands-on practice checklist.
+      </p>
+
+      <div class="controls">
+        <div class="os-toggle" role="group" aria-label="Operating System">
+          <button class="os-btn active" data-os="mac" type="button">macOS</button>
+          <button class="os-btn" data-os="winlin" type="button">Windows / Linux</button>
+        </div>
+        <input
+          id="search"
+          class="search-input"
+          type="search"
+          placeholder="Search shortcuts (e.g., copy, start, search, clear)..."
+          aria-label="Search shortcuts"
+        />
+      </div>
+
+      <div class="pills" role="group" aria-label="Categories">
+        <button class="pill active" data-cat="all" type="button">All (15)</button>
+        <button class="pill" data-cat="cursor" type="button">Cursor &amp; Editing</button>
+        <button class="pill" data-cat="history" type="button">History &amp; Tab</button>
+        <button class="pill" data-cat="control" type="button">Copy, Paste &amp; Control</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="cards" class="grid" aria-live="polite"></section>
+
+    <section class="checklist-section">
+      <div class="checklist-header">
+        <div>
+          <h2>15-Minute Practice Checklist</h2>
+          <p class="subtitle" id="progress-text">0 of 15 practiced</p>
+        </div>
+        <button id="reset-btn" class="reset-btn" type="button">Reset Progress</button>
+      </div>
+      <div class="progress-wrap">
+        <div id="progress-bar" class="progress-bar"></div>
+      </div>
+      <div id="checklist" class="checklist-grid"></div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>
+        Read the full 4-part manual:
+        <a href="docs/01-cursor-and-editing.md">Part 1: Cursor &amp; Editing</a> ·
+        <a href="docs/02-history-and-tab-completion.md">Part 2: History &amp; Tab</a> ·
+        <a href="docs/03-copy-paste-signals-and-panes.md">Part 3: Copy &amp; Control</a> ·
+        <a href="docs/04-practice-checklist.md">Part 4: Practice Drills</a>
+      </p>
+      <p>Copyright &copy; 2026 Asdale Dynamics, LLC · MIT License</p>
+    </div>
+  </footer>
+
+  <script>
+    const SHORTCUTS = [
+      {
+        id: "ctrl-a",
+        cat: "cursor",
+        mac: "Ctrl + A",
+        winlin: "Ctrl + A",
+        title: "Jump to start of line",
+        desc: "Teleports your cursor to the very beginning of the command so you can add sudo or fix an early typo.",
+        example: "python3 app.py  →  [Ctrl+A]  →  uv run python3 app.py"
+      },
+      {
+        id: "ctrl-e",
+        cat: "cursor",
+        mac: "Ctrl + E",
+        winlin: "Ctrl + E",
+        title: "Jump to end of line",
+        desc: "Teleports your cursor to the very end of the line after fixing something in the middle.",
+        example: "git commit -m \"fix\"  →  [Ctrl+E]  →  add --amend"
+      },
+      {
+        id: "word-move",
+        cat: "cursor",
+        mac: "Option + ← / →",
+        winlin: "Ctrl + ← / →",
+        title: "Move one word at a time",
+        desc: "Skips across whole words instead of crawling one character at a time.",
+        example: "npm install react-router-dom  →  jump word by word"
+      },
+      {
+        id: "ctrl-w",
+        cat: "cursor",
+        mac: "Ctrl + W",
+        winlin: "Ctrl + W",
+        title: "Delete previous word",
+        desc: "Erases the word right before your cursor—much faster than holding Backspace.",
+        example: "cd ~/docs/old-folder  →  [Ctrl+W]  →  cd ~/docs/"
+      },
+      {
+        id: "ctrl-u",
+        cat: "cursor",
+        mac: "Ctrl + U",
+        winlin: "Ctrl + U",
+        title: "Cut to start of line",
+        desc: "Clears everything from your cursor back to the beginning and saves it to the terminal clipboard.",
+        example: "Wrong folder? [Ctrl+U] → cd right-folder → [Ctrl+Y]"
+      },
+      {
+        id: "ctrl-k",
+        cat: "cursor",
+        mac: "Ctrl + K",
+        winlin: "Ctrl + K",
+        title: "Cut to end of line",
+        desc: "Clears everything from your cursor to the end of the line and saves it.",
+        example: "ls -la --extra-junk  →  [Ctrl+K] after -la  →  ls -la"
+      },
+      {
+        id: "ctrl-y",
+        cat: "cursor",
+        mac: "Ctrl + Y",
+        winlin: "Ctrl + Y",
+        title: "Paste cut text (Yank)",
+        desc: "Pastes back whatever you just cut with Ctrl+U or Ctrl+K.",
+        example: "[Ctrl+U] to save command → switch folder → [Ctrl+Y]"
+      },
+      {
+        id: "tab",
+        cat: "history",
+        mac: "Tab",
+        winlin: "Tab",
+        title: "Autocomplete names",
+        desc: "Finishes long filenames, folders, and commands automatically and prevents typos.",
+        example: "cat quart[Tab]  →  cat quarterly-report-2026.csv"
+      },
+      {
+        id: "ctrl-r",
+        cat: "history",
+        mac: "Ctrl + R",
+        winlin: "Ctrl + R",
+        title: "Search command history",
+        desc: "Type any keyword from a command you ran earlier today or last week to find it instantly.",
+        example: "[Ctrl+R] then type '8080' → python3 -m http.server 8080"
+      },
+      {
+        id: "bang-bang",
+        cat: "history",
+        mac: "!!",
+        winlin: "!!",
+        title: "Repeat last command",
+        desc: "Expands to your entire previous command—classic fix when you forgot sudo.",
+        example: "apt update (denied)  →  sudo !!  →  sudo apt update"
+      },
+      {
+        id: "bang-dollar",
+        cat: "history",
+        mac: "!$",
+        winlin: "!$",
+        title: "Reuse last argument",
+        desc: "Grabs the last word from your previous command, like a folder you just created.",
+        example: "mkdir my-app  →  cd !$  →  cd my-app"
+      },
+      {
+        id: "copy-paste",
+        cat: "control",
+        mac: "Cmd + C / V",
+        winlin: "Ctrl + Shift + C / V",
+        title: "Copy & Paste safely",
+        desc: "Copies and pastes text without accidentally sending a Ctrl+C interrupt signal.",
+        example: "Select error text → [Cmd+C] or [Ctrl+Shift+C]"
+      },
+      {
+        id: "ctrl-c",
+        cat: "control",
+        mac: "Ctrl + C",
+        winlin: "Ctrl + C",
+        title: "Stop running program",
+        desc: "Cancels a stuck command, stops a local dev server, or clears your current prompt.",
+        example: "ping 127.0.0.1  →  [Ctrl+C]  →  stops cleanly"
+      },
+      {
+        id: "ctrl-l",
+        cat: "control",
+        mac: "Ctrl + L",
+        winlin: "Ctrl + L",
+        title: "Clear the screen",
+        desc: "Wipes visual clutter off the screen while keeping whatever you are currently typing.",
+        example: "Messy logs? [Ctrl+L] → clean prompt at top"
+      },
+      {
+        id: "ctrl-d",
+        cat: "control",
+        mac: "Ctrl + D",
+        winlin: "Ctrl + D",
+        title: "Exit shell / session",
+        desc: "Sends End-of-File on an empty line to close your terminal, Python REPL, or SSH session.",
+        example: "Done working? [Ctrl+D] on an empty line"
+      }
+    ];
+
+    let currentOS = "mac";
+    let currentCat = "all";
+    let searchQuery = "";
+    const STORAGE_KEY = "asd_terminal_shortcuts_checked_v1";
+    let checked = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"));
+
+    const cardsEl = document.getElementById("cards");
+    const checklistEl = document.getElementById("checklist");
+    const progressBarEl = document.getElementById("progress-bar");
+    const progressTextEl = document.getElementById("progress-text");
+
+    function renderCards() {
+      const q = searchQuery.trim().toLowerCase();
+      const filtered = SHORTCUTS.filter((s) => {
+        const catMatch = currentCat === "all" || s.cat === currentCat;
+        const key = currentOS === "mac" ? s.mac : s.winlin;
+        const textMatch =
+          !q ||
+          s.title.toLowerCase().includes(q) ||
+          s.desc.toLowerCase().includes(q) ||
+          key.toLowerCase().includes(q) ||
+          s.example.toLowerCase().includes(q);
+        return catMatch && textMatch;
+      });
+
+      if (filtered.length === 0) {
+        cardsEl.innerHTML = `<p style="color: var(--muted);">No shortcuts match "${searchQuery}".</p>`;
+        return;
+      }
+
+      cardsEl.innerHTML = filtered
+        .map((s) => {
+          const key = currentOS === "mac" ? s.mac : s.winlin;
+          return `
+            <article class="card">
+              <div class="card-top">
+                <span class="keys">${key}</span>
+                <span class="cat-tag">${s.cat}</span>
+              </div>
+              <h3>${s.title}</h3>
+              <p>${s.desc}</p>
+              <div class="example">${s.example}</div>
+            </article>
+          `;
+        })
+        .join("");
+    }
+
+    function renderChecklist() {
+      checklistEl.innerHTML = SHORTCUTS.map((s) => {
+        const key = currentOS === "mac" ? s.mac : s.winlin;
+        const isDone = checked.has(s.id);
+        return `
+          <label class="check-item ${isDone ? "done" : ""}">
+            <input type="checkbox" data-id="${s.id}" ${isDone ? "checked" : ""} />
+            <span><strong>${key}</strong> — ${s.title}</span>
+          </label>
+        `;
+      }).join("");
+
+      const count = checked.size;
+      const pct = Math.round((count / SHORTCUTS.length) * 100);
+      progressBarEl.style.width = pct + "%";
+      progressTextEl.textContent = `${count} of ${SHORTCUTS.length} practiced (${pct}%)`;
+    }
+
+    document.querySelectorAll(".os-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".os-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentOS = btn.dataset.os;
+        renderCards();
+        renderChecklist();
+      });
+    });
+
+    document.querySelectorAll(".pill").forEach((pill) => {
+      pill.addEventListener("click", () => {
+        document.querySelectorAll(".pill").forEach((p) => p.classList.remove("active"));
+        pill.classList.add("active");
+        currentCat = pill.dataset.cat;
+        renderCards();
+      });
+    });
+
+    document.getElementById("search").addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      renderCards();
+    });
+
+    checklistEl.addEventListener("change", (e) => {
+      if (e.target.matches("input[type='checkbox']")) {
+        const id = e.target.dataset.id;
+        if (e.target.checked) checked.add(id);
+        else checked.delete(id);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify([...checked]));
+        renderChecklist();
+      }
+    });
+
+    document.getElementById("reset-btn").addEventListener("click", () => {
+      checked.clear();
+      localStorage.removeItem(STORAGE_KEY);
+      renderChecklist();
+    });
+
+    renderCards();
+    renderChecklist();
+  </script>
+</body>
+</html>
